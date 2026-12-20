@@ -1,18 +1,53 @@
 # KN Fruity Launcher
 
-A colorful Android home screen, sibling of KN Mono Launcher. Both can be installed side by side.
+A colorful Android home screen with four fruit themes and a free grid: put every app and widget exactly where
+you want it. No internet permission, no ads, no account.
 
-- **Four fruits:** peachy (default), strawberry, papaya, blueberry. Each sets every color, the cut fruit next
-  to the clock and the shape of icon tiles and checkboxes.
-- **Three fonts:** chunky (Gabarito), soft (Fredoka), light (Outfit).
-- **Swipes on home:** right to left opens the app list, left to right opens settings, down opens
-  notifications. Swipe the other way to go back.
-- **Widgets:** clock, Google search (text, voice, camera), pinned apps, Spotify, a photo that keeps changing,
-  focus timer, to-dos and everything KN Mono has. Home is a free grid: hold any app or widget and
-  drag it wherever you like, gaps included. Hold and let go for its size, or to remove it.
-  Photo, Spotify and a few others also come in a small size that shares a row.
+![The home screen in peachy, strawberry, papaya and blueberry](docs/fruits.png)
 
-Designed for the vivo Y28 (720 x 1608). Needs Android 10 or newer.
+It's the colorful sibling of [KN Mono Launcher](https://github.com/goob-ror/KNMonoLauncher), and both can be
+installed side by side. Made for the vivo Y28 and light enough for other low-end phones. Needs Android 10 or newer.
+
+## What it does
+
+- **Four fruits:** peachy, strawberry, papaya and blueberry. Each one sets every color, the cut fruit next to the
+  clock and the shape of the icon tiles.
+- **A free home grid:** hold any app or widget and drag it anywhere. Gaps stay where you leave them, and whatever is
+  in the way makes room. Hold and let go to change its size or remove it.
+- **Widgets:** clock, Google search (text, voice, camera), Spotify, a photo box that changes by itself, to-dos, habits,
+  focus timer, notes, today's calendar, screen time, battery and memory, and more. Several come in a small size.
+- **Three fonts:** chunky (Gabarito), soft (Fredoka) and light (Outfit).
+- **App icons your way:** in the fruit's color, in their own color, or names only.
+- **Backup and restore** of your settings as a file.
+
+| Do this on home | What happens |
+|---|---|
+| Swipe right to left | App list |
+| Swipe left to right | Settings |
+| Swipe down | Notifications |
+| Hold and drag an app or widget | Move it |
+| Hold an app or widget and let go | Size, remove |
+| Hold an empty spot | All widgets |
+
+## Two versions
+
+| | Full | Lite |
+|---|---|---|
+| Spotify card | Song, controls and cover art | Song and controls, no cover art |
+| Needs for Spotify | Notification access | "Device Broadcast Status" turned on in Spotify |
+| Google Play Protect | May block it when installed from a file | Made to avoid that block |
+
+Everything else is the same. They share one app id, so either installs over the other and keeps your settings.
+
+## Install
+
+There is no store listing yet, so build it yourself (see below) and install the APK:
+
+```
+adb install -r app/build/outputs/apk/lite/release/app-lite-release.apk
+```
+
+Then open the app; the first-time setup walks you through the rest. Every permission is optional.
 
 ## Privacy
 
@@ -37,19 +72,20 @@ Needs JDK 17 or newer and the Android SDK (36).
 ./gradlew testFullDebugUnitTest testLiteDebugUnitTest assembleRelease
 ```
 
-This makes two versions in `app/build/outputs/apk/`:
+The APKs land in `app/build/outputs/apk/lite/release/` and `app/build/outputs/apk/full/release/`. Without a
+`keystore.properties` file they are signed with the debug key: fine for your own phone, not for a store.
 
-- `full/release/`: everything.
-- `lite/release/`: no notification access, so the Spotify card has no cover art; for phones where Google Play Protect
-  blocks the full version when it's installed from a file.
-
-They share one app id, so either installs over the other and keeps the settings. Without a `keystore.properties` file it is signed
-with the debug key: fine for your own phone, not for a store.
+Written in Kotlin with Jetpack Compose.
 
 ## Where things are
 
-- `ui/Fruit.kt`: the three palettes and tile shapes. `ui/FruitArt.kt`: the drawn fruits and seeds.
+- `ui/Fruit.kt`: the four palettes and tile shapes. `ui/FruitArt.kt`: the drawn fruits and seeds.
 - `Spotify.kt`, `Album.kt`, `Google.kt`: the three connections. `ui/FruitWidgets.kt`: their cards.
-- `Logic.kt`: plain functions, covered by `LogicTest.kt`.
+- `Grid.kt`: the math behind the home grid. `ui/HomeGrid.kt`: showing and dragging it.
+- `Logic.kt`: other plain functions. `LogicTest.kt` covers both.
+
+## Credits
 
 Fonts are under the SIL Open Font License; see `licenses/`.
+
+KN Fruity Launcher is not affiliated with Spotify, Google or vivo.
