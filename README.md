@@ -41,10 +41,11 @@ Everything else is the same. They share one app id, so either installs over the 
 
 ## Install
 
-There is no store listing yet, so build it yourself (see below) and install the APK:
+Download the lite APK from the [latest release](https://github.com/goob-ror/KNFruityLauncher/releases/latest) and open
+it on your phone. For the full version, or to build it yourself, see [Build](#build). With a cable:
 
 ```
-adb install -r app/build/outputs/apk/lite/release/app-lite-release.apk
+adb install -r KNFruityLauncher-0.5.0-lite.apk
 ```
 
 Then open the app; the first-time setup walks you through the rest. Every permission is optional.
