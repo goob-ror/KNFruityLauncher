@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Themed icon (Android 13+): peach with the pit cut out -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp" android:height="108dp"
+    android:viewportWidth="108" android:viewportHeight="108">
+    <group android:scaleX="0.21" android:scaleY="0.21" android:translateX="27" android:translateY="27">
+        <path android:fillColor="#FFFFFFFF" android:pathData="M134 40C136 18 160 -2 198 4C192 32 162 46 134 40Z" />
+        <path android:fillColor="#FFFFFFFF" android:fillType="evenOdd" android:pathData="M130 42C158 8 246 28 246 128C246 202 186 246 130 246C74 246 14 202 14 128C14 28 102 8 130 42ZM130 86C164 100 172 130 168 152C164 180 144 194 130 202C116 194 96 180 92 152C88 130 96 100 130 86Z" />
+    </group>
+</vector>

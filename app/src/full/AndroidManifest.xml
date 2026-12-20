@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Only in the full version: what the Spotify widget needs. -->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <application>
+        <!-- Spotify widget: Android shows what's playing only to apps with notification access.
+             It's off until the user allows it, and KN never reads a notification (see Spotify.kt). -->
+        <service
+            android:name="com.kuroneko.fruitylauncher.NowPlayingService"
+            android:exported="true"
+            android:label="KN now playing"
+            android:permission="android.permission.BIND_NOTIFICATION_LISTENER_SERVICE">
+            <intent-filter>
+                <action android:name="android.service.notification.NotificationListenerService" />
+            </intent-filter>
+            <!-- Asks Android to hand over no kind of notification at all (Android 12+) -->
+            <meta-data
+                android:name="android.service.notification.default_filter_types"
+                android:value="" />
+            <meta-data
+                android:name="android.service.notification.disabled_filter_types"
+                android:value="conversations|alerting|ongoing|silent" />
+        </service>
+    </application>
+</manifest>

@@ -1,0 +1,6 @@
+<resources>
+    <!-- Peachy, the default fruit: launcher icon and the widget before its first update -->
+    <color name="ground">#FFFFB996</color>
+    <color name="ink">#FF4A1526</color>
+    <color name="dim">#FF7A2F3E</color>
+</resources>

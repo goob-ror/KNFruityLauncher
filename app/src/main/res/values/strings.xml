@@ -1,0 +1,7 @@
+<resources>
+    <string name="app_name">KN Fruity Launcher</string>
+    <string name="widget_description">Focus timer and to-do list</string>
+    <string name="widget_focus">focus</string>
+    <string name="widget_todo">to do</string>
+    <string name="widget_no_todos">no tasks · open KN to add one</string>
+</resources>

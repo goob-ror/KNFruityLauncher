@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- App icon: the cut peach from ui/FruitArt.kt -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp" android:height="108dp"
+    android:viewportWidth="108" android:viewportHeight="108">
+    <group android:scaleX="0.25" android:scaleY="0.25" android:translateX="21.5" android:translateY="21.5">
+        <path android:fillColor="#FF587A2B" android:pathData="M134 40C136 18 160 -2 198 4C192 32 162 46 134 40Z" />
+        <path android:strokeColor="#FF3E5A1B" android:strokeWidth="3" android:strokeLineCap="round" android:pathData="M138 37C154 30 172 20 188 10" />
+        <path android:fillColor="#FFE8503F" android:pathData="M130 42C158 8 246 28 246 128C246 202 186 246 130 246C74 246 14 202 14 128C14 28 102 8 130 42Z" />
+        <group android:pivotX="130" android:pivotY="136" android:scaleX="0.9" android:scaleY="0.9">
+            <path android:fillColor="#FFFFD479" android:pathData="M130 42C158 8 246 28 246 128C246 202 186 246 130 246C74 246 14 202 14 128C14 28 102 8 130 42Z" />
+        </group>
+        <path android:strokeColor="#FFF0674A" android:strokeWidth="5" android:strokeLineCap="round" android:pathData="M162.0,142.0L192.2,142.0M161.3,150.3L202.4,159.0M159.2,158.3L186.8,170.0M155.9,165.5L189.9,190.2M151.4,171.7L171.6,193.2M146.0,176.6L167.0,213.0M139.9,180.0L149.2,207.5M133.3,181.8L137.7,223.6M126.7,181.8L123.5,210.5M120.1,180.0L107.1,220.0M114.0,176.6L98.9,201.7M108.6,171.7L80.5,202.9M104.1,165.5L79.7,182.5M100.8,158.3L62.4,175.4M98.7,150.3L69.2,156.3M98.0,142.0L56.0,142.0M98.7,133.7L69.2,127.7M100.8,125.7L62.4,108.6M104.1,118.5L79.7,101.5M108.6,112.3L80.5,81.1M114.0,107.4L98.9,82.3M120.1,104.0L107.1,64.0M126.7,102.2L123.5,73.5M133.3,102.2L137.7,60.4M139.9,104.0L149.2,76.5M146.0,107.4L167.0,71.0M151.4,112.3L171.6,90.8M155.9,118.5L189.9,93.8M159.2,125.7L186.8,114.0M161.3,133.7L202.4,125.0" />
+        <path android:fillColor="#FF7A2A28" android:pathData="M130 86C164 100 172 130 168 152C164 180 144 194 130 202C116 194 96 180 92 152C88 130 96 100 130 86Z" />
+        <path android:strokeColor="#FF4F1519" android:strokeWidth="5" android:strokeLineCap="round" android:pathData="M130 100C122 130 122 160 130 188M112 116C104 136 106 156 114 172M148 116C156 136 154 156 146 172" />
+    </group>
+</vector>
