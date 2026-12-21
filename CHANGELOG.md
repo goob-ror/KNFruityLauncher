@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.6.0
+
+- The recents screen and the lock screen can match your fruit: settings > look > phone wallpaper paints
+  the phone's own wallpapers, and follows when you change fruit
+- Pick where the cut fruit goes on the lock screen, with a preview
+
 ## 0.5.0
 
 - Home is a free grid: every app and widget has its own place, gaps stay, and whatever is in the way

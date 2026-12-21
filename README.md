@@ -18,6 +18,8 @@ installed side by side. Made for the vivo Y28 and light enough for other low-end
   focus timer, notes, today's calendar, screen time, battery and memory, and more. Several come in a small size.
 - **Three fonts:** chunky (Gabarito), soft (Fredoka) and light (Outfit).
 - **App icons your way:** in the fruit's color, in their own color, or names only.
+- **Lock screen and recents in your fruit:** KN can paint the phone's own wallpapers to match, with the cut fruit
+  where you want it on the lock screen.
 - **Backup and restore** of your settings as a file.
 
 | Do this on home | What happens |
@@ -45,7 +47,7 @@ Download the lite APK from the [latest release](https://github.com/goob-ror/KNFr
 it on your phone. For the full version, or to build it yourself, see [Build](#build). With a cable:
 
 ```
-adb install -r KNFruityLauncher-0.5.0-lite.apk
+adb install -r KNFruityLauncher-0.6.0-lite.apk
 ```
 
 Then open the app; the first-time setup walks you through the rest. Every permission is optional.
@@ -64,6 +66,7 @@ No internet permission. Everything else is optional:
 | Tasks page, screen time | Usage access |
 | Today's events | Calendar, read only |
 | Force stop, disable, lock | Shizuku |
+| Lock screen and recents in your fruit (off by default) | Setting the wallpaper. No prompt; KN asks you first, since your old wallpaper isn't kept. |
 
 ## Build
 

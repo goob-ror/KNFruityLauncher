@@ -279,6 +279,22 @@ val ICON_MODES = listOf("off", "fruit", "color")
 val WALLPAPER_MODES = listOf("fruit", "phone", "image")
 val DIM_LEVELS = listOf(0, 25, 50, 75, 90)
 
+/** Where the cut fruit goes on the lock screen wallpaper. The phone's clock is usually in the top third. */
+val LOCK_PLACES = listOf("big", "middle", "small", "off")
+
+/** A square for the fruit on the lock screen: top left corner and side, in px. */
+data class FruitSpot(val left: Float, val top: Float, val size: Float)
+
+/** Where the cut fruit goes on a [w] x [h] lock screen, or null for "off". */
+fun lockFruitSpot(place: String, w: Float, h: Float): FruitSpot? = when (place) {
+    // As on home: large, running off the right edge, in the lower half below the clock.
+    "big" -> (w * 1.05f).let { FruitSpot(w - it * 0.72f, h * 0.5f, it) }
+    "middle" -> (w * 0.62f).let { FruitSpot((w - it) / 2, h * 0.42f, it) }
+    // Low, above the unlock hint, so notifications stay clear of it.
+    "small" -> (w * 0.3f).let { FruitSpot((w - it) / 2, h * 0.7f, it) }
+    else -> null
+}
+
 /**
  * How strongly (0..1) the fruit color covers the wallpaper. Home uses the setting as is; other pages cover
  * 60% of what's left so text stays readable while still following the setting

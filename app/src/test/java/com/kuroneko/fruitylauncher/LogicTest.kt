@@ -425,4 +425,21 @@ class LogicTest {
         assertEquals(215_000L, songLengthMs(215_000))
         assertEquals(0L, songLengthMs(-1))
     }
+
+    @Test
+    fun lockFruitStaysClearOfTheClock() {
+        val w = 720f; val h = 1600f
+        assertEquals(null, lockFruitSpot("off", w, h))
+        assertEquals(null, lockFruitSpot("nonsense", w, h))
+        for (place in LOCK_PLACES - "off") {
+            val s = lockFruitSpot(place, w, h)!!
+            assertTrue(place, s.top >= h / 3) // below the clock
+            assertTrue(place, s.top + s.size * 0.8f <= h) // most of it on screen
+            assertTrue(place, s.left < w && s.left + s.size > 0)
+        }
+        // Middle and small are centered; big runs off the right edge like on home.
+        lockFruitSpot("middle", w, h)!!.let { assertEquals(w / 2, it.left + it.size / 2, 0.01f) }
+        lockFruitSpot("small", w, h)!!.let { assertEquals(w / 2, it.left + it.size / 2, 0.01f) }
+        lockFruitSpot("big", w, h)!!.let { assertTrue(it.left + it.size > w) }
+    }
 }

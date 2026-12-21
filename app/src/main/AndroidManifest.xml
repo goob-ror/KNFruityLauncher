@@ -15,6 +15,8 @@
     <!-- Swipe down on home opens the notification panel -->
     <uses-permission android:name="android.permission.EXPAND_STATUS_BAR" />
     <!-- "Today" widget: read-only access to calendar events (asked when you tap the widget) -->
+    <!-- Lets KN paint the phone's lock screen and home wallpaper in the fruit (settings > look). No prompt. -->
+    <uses-permission android:name="android.permission.SET_WALLPAPER" />
     <uses-permission android:name="android.permission.READ_CALENDAR" />
     <!-- Optional: to-dos as calendar entries (asked only when that is turned on in settings) -->
     <uses-permission android:name="android.permission.WRITE_CALENDAR" />

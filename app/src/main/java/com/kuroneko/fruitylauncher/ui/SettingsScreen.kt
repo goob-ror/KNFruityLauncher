@@ -1,5 +1,8 @@
 package com.kuroneko.fruitylauncher.ui
 
+import androidx.compose.material3.TextButton
+import androidx.compose.material3.AlertDialog
+import com.kuroneko.fruitylauncher.LOCK_PLACES
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.ui.layout.layout
 import androidx.compose.foundation.shape.CircleShape
@@ -321,6 +324,54 @@ fun LookScreen(vm: FruityViewModel, back: () -> Unit) {
                 color = Dim, fontSize = 14.sp, lineHeight = 19.sp, modifier = Modifier.padding(top = 8.dp),
             )
         }
+        PhoneWallSection(vm)
+    }
+}
+
+/** The phone's own lock screen and home wallpapers in the fruit. */
+@Composable
+private fun PhoneWallSection(vm: FruityViewModel) {
+    // Replacing the phone's wallpaper can't be undone (KN can't read the old one), so ask once each.
+    var asking by remember { mutableStateOf<String?>(null) }
+    asking?.let { which ->
+        AlertDialog(
+            onDismissRequest = { asking = null },
+            containerColor = Panel,
+            title = { Text("use your fruit on the $which?", color = Ink) },
+            text = {
+                Text("this replaces your phone's $which wallpaper. KN can't keep a copy of the one you have now, so to get it back later, set it again from your gallery.",
+                    color = Dim, fontSize = 15.sp, lineHeight = 20.sp)
+            },
+            confirmButton = {
+                TextButton(onClick = {
+                    if (which == "lock screen") vm.updatePhoneWall(lock = true) else vm.updatePhoneWall(home = true)
+                    asking = null
+                }) { Text("use fruit", color = Ink, fontWeight = FontWeight.Bold) }
+            },
+            dismissButton = { TextButton(onClick = { asking = null }) { Text("cancel", color = Ink) } },
+        )
+    }
+    Section("phone wallpaper") {
+        Row(horizontalArrangement = Arrangement.spacedBy(18.dp), verticalAlignment = Alignment.CenterVertically) {
+            LockPreview(
+                LocalFruit.current, if (vm.lockWall) vm.lockPlace else "off",
+                Modifier.width(92.dp).aspectRatio(9f / 20f).clip(RoundedCornerShape(14.dp)).border(2.dp, Ink, RoundedCornerShape(14.dp)),
+            )
+            Text(
+                "the lock screen and the recents screen belong to your phone, so KN colors them through the phone's own wallpaper. it follows when you change fruit.",
+                color = Dim, fontSize = 14.sp, lineHeight = 19.sp, modifier = Modifier.weight(1f),
+            )
+        }
+        SwitchRow("lock screen", vm.lockWall) { if (vm.lockWall) vm.updatePhoneWall(lock = false) else asking = "lock screen" }
+        if (vm.lockWall) {
+            Text("fruit on the lock screen", color = Ink, fontSize = 17.sp, modifier = Modifier.padding(top = 4.dp, bottom = 8.dp))
+            Segments(LOCK_PLACES, vm.lockPlace, { vm.updatePhoneWall(place = it) })
+        }
+        SwitchRow("home screen, for recents", vm.homeWall) { if (vm.homeWall) vm.updatePhoneWall(home = false) else asking = "home screen" }
+        Text(
+            "the plain fruit color, which recents shows behind your open apps. turning either one off sets the phone's standard wallpaper.",
+            color = Dim, fontSize = 14.sp, lineHeight = 19.sp, modifier = Modifier.padding(top = 4.dp),
+        )
     }
 }
 

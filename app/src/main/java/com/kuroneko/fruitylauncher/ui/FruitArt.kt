@@ -160,14 +160,17 @@ private fun DrawScope.blueberry() {
 /** The cut fruit for theme [key]. Purely decorative, so screen readers skip it. */
 @Composable
 fun FruitArt(key: String, modifier: Modifier = Modifier) {
-    Canvas(modifier) {
-        scale(size.minDimension / GRID, Offset.Zero) {
-            when (key) {
-                Strawberry.key -> strawberry()
-                Papaya.key -> papaya()
-                Blueberry.key -> blueberry()
-                else -> peach()
-            }
+    Canvas(modifier) { drawFruit(key, size.minDimension) }
+}
+
+/** Draws the cut fruit for theme [key] into a square of [side] px at the top left. */
+fun DrawScope.drawFruit(key: String, side: Float) {
+    scale(side / GRID, Offset.Zero) {
+        when (key) {
+            Strawberry.key -> strawberry()
+            Papaya.key -> papaya()
+            Blueberry.key -> blueberry()
+            else -> peach()
         }
     }
 }
