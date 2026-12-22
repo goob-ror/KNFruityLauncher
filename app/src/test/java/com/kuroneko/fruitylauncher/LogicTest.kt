@@ -431,7 +431,7 @@ class LogicTest {
         val w = 720f; val h = 1600f
         assertEquals(null, lockFruitSpot("off", w, h))
         assertEquals(null, lockFruitSpot("nonsense", w, h))
-        for (place in LOCK_PLACES - "off") {
+        for (place in listOf("big", "middle", "small")) {
             val s = lockFruitSpot(place, w, h)!!
             assertTrue(place, s.top >= h / 3) // below the clock
             assertTrue(place, s.top + s.size * 0.8f <= h) // most of it on screen
@@ -441,5 +441,27 @@ class LogicTest {
         lockFruitSpot("middle", w, h)!!.let { assertEquals(w / 2, it.left + it.size / 2, 0.01f) }
         lockFruitSpot("small", w, h)!!.let { assertEquals(w / 2, it.left + it.size / 2, 0.01f) }
         lockFruitSpot("big", w, h)!!.let { assertTrue(it.left + it.size > w) }
+    }
+
+    @Test
+    fun phoneWallpaperFollowsTheSetting() {
+        assertEquals(null, phoneWallKey("phone", "peachy", 50, false, 7))
+        assertEquals("plain|peachy", phoneWallKey("fruit", "peachy", 50, true, 7))
+        // A plain look doesn't care about the picture settings, so changing them repaints nothing.
+        assertEquals(phoneWallKey("fruit", "peachy", 0, false, 0), phoneWallKey("fruit", "peachy", 90, true, 9))
+        assertTrue(phoneWallKey("fruit", "peachy", 0, false, 0) != phoneWallKey("fruit", "papaya", 0, false, 0))
+        // With a picture, everything that changes how it looks counts.
+        val base = phoneWallKey("image", "peachy", 50, false, 7)
+        listOf(phoneWallKey("image", "papaya", 50, false, 7), phoneWallKey("image", "peachy", 75, false, 7),
+            phoneWallKey("image", "peachy", 50, true, 7), phoneWallKey("image", "peachy", 50, false, 8))
+            .forEach { assertTrue(it != base) }
+    }
+
+    @Test
+    fun pictureFillsTheScreen() {
+        assertEquals(listOf(1050, 0, 1950, 2000), coverCrop(3000, 2000, 720, 1600))
+        assertEquals(listOf(0, 1100, 720, 2700), coverCrop(720, 3800, 720, 1600))
+        assertEquals(listOf(0, 0, 1440, 3200), coverCrop(1440, 3200, 720, 1600))
+        assertEquals(listOf(0, 0, 0, 0), coverCrop(0, 0, 720, 1600))
     }
 }

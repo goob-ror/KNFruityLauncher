@@ -279,8 +279,30 @@ val ICON_MODES = listOf("off", "fruit", "color")
 val WALLPAPER_MODES = listOf("fruit", "phone", "image")
 val DIM_LEVELS = listOf(0, 25, 50, 75, 90)
 
-/** Where the cut fruit goes on the lock screen wallpaper. The phone's clock is usually in the top third. */
-val LOCK_PLACES = listOf("big", "middle", "small", "off")
+/**
+ * The part of a [srcW] x [srcH] picture that fills a [dstW] x [dstH] screen without stretching:
+ * the middle, cut on the sides or top and bottom. Left, top, right, bottom in picture pixels.
+ */
+fun coverCrop(srcW: Int, srcH: Int, dstW: Int, dstH: Int): List<Int> {
+    if (srcW <= 0 || srcH <= 0 || dstW <= 0 || dstH <= 0) return listOf(0, 0, srcW.coerceAtLeast(0), srcH.coerceAtLeast(0))
+    return if (srcW.toLong() * dstH > srcH.toLong() * dstW) {
+        val w = (srcH.toLong() * dstW / dstH).toInt()
+        listOf((srcW - w) / 2, 0, (srcW - w) / 2 + w, srcH)
+    } else {
+        val h = (srcW.toLong() * dstH / dstW).toInt()
+        listOf(0, (srcH - h) / 2, srcW, (srcH - h) / 2 + h)
+    }
+}
+
+/**
+ * What the phone's wallpapers should look like for KN's wallpaper setting, as a short key: when it
+ * changes, KN paints them again. null for "phone", where KN leaves the phone's wallpaper alone.
+ */
+fun phoneWallKey(mode: String, look: String, dim: Int, gray: Boolean, pictureStamp: Long): String? = when (mode) {
+    "phone" -> null
+    "image" -> "image|$look|$dim|$gray|$pictureStamp"
+    else -> "plain|$look"
+}
 
 /** A square for the fruit on the lock screen: top left corner and side, in px. */
 data class FruitSpot(val left: Float, val top: Float, val size: Float)

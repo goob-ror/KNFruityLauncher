@@ -22,8 +22,8 @@ android {
         applicationId = "com.kuroneko.fruitylauncher"
         minSdk = 29          // Android 10, what the Galaxy A12 shipped with
         targetSdk = 36          // Android 16: what Google Play requires for new apps and updates
-        versionCode = 6
-        versionName = "0.6.0"
+        versionCode = 7
+        versionName = "0.7.0"
     }
 
     signingConfigs {

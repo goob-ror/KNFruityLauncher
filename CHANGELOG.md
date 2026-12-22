@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.7.0
+
+- No more phone wallpaper settings: your lock screen and recents simply follow the wallpaper you pick
+  in settings > look. Fruit gives the lock screen the cut fruit, image puts your picture there too,
+  and phone leaves your phone's own wallpaper alone
+
 ## 0.6.0
 
 - The recents screen and the lock screen can match your fruit: settings > look > phone wallpaper paints

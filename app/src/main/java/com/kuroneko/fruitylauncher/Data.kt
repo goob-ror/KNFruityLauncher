@@ -158,16 +158,10 @@ class Prefs(context: Context) {
         get() = sp.getInt("wallDim", 75).takeIf { it in DIM_LEVELS } ?: 75
         set(v) = sp.edit().putInt("wallDim", v).apply()
 
-    /** The phone's lock screen / home wallpapers are KN's fruit (see ui/PhoneWallpaper.kt). */
-    var lockWall: Boolean
-        get() = sp.getBoolean("lockWall", false)
-        set(v) = sp.edit().putBoolean("lockWall", v).apply()
-    var homeWall: Boolean
-        get() = sp.getBoolean("homeWall", false)
-        set(v) = sp.edit().putBoolean("homeWall", v).apply()
-    var lockPlace: String
-        get() = sp.getString("lockPlace", "big")!!.takeIf { it in LOCK_PLACES } ?: "big"
-        set(v) = sp.edit().putString("lockPlace", v).apply()
+    /** What KN last painted as the phone's wallpapers (see phoneWallKey); "" = nothing yet. */
+    var phoneWallKey: String
+        get() = sp.getString("phoneWallKey", "")!!
+        set(v) = sp.edit().putString("phoneWallKey", v).apply()
 
     var wallGray: Boolean
         get() = sp.getBoolean("wallGray", false)
@@ -312,9 +306,6 @@ class Prefs(context: Context) {
         .put("wallpaper", if (wallpaper == "image") "fruit" else wallpaper) // the picture itself isn't in the backup
         .put("wallDim", wallDim)
         .put("wallGray", wallGray)
-        .put("lockWall", lockWall)
-        .put("homeWall", homeWall)
-        .put("lockPlace", lockPlace)
         .put("countdownTitle", countdownTitle)
         .put("countdownDay", countdownDay)
         .put("worldZone", worldZone)
@@ -357,9 +348,6 @@ class Prefs(context: Context) {
         o.optString("wallpaper").takeIf { it == "fruit" || it == "phone" }?.let { wallpaper = it }
         o.optInt("wallDim", -1).takeIf { it in DIM_LEVELS }?.let { wallDim = it }
         if (o.has("wallGray")) wallGray = o.optBoolean("wallGray", false)
-        if (o.has("lockWall")) lockWall = o.optBoolean("lockWall", false)
-        if (o.has("homeWall")) homeWall = o.optBoolean("homeWall", false)
-        o.optString("lockPlace").takeIf { it in LOCK_PLACES }?.let { lockPlace = it }
         if (o.has("countdownTitle")) countdownTitle = o.optString("countdownTitle").trim().take(MAX_LABEL_LENGTH)
         if (o.has("countdownDay")) countdownDay = o.optLong("countdownDay", Long.MIN_VALUE)
         o.optString("worldZone").takeIf { it.isEmpty() || isValidZone(it) }?.let { worldZone = it }

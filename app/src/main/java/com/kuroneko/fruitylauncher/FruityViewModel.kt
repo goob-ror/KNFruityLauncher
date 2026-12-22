@@ -523,14 +523,15 @@ class FruityViewModel(app: Application) : AndroidViewModel(app) {
     var previewWall by mutableStateOf(false)
 
     fun updateIconMode(m: String) { if (m in ICON_MODES) { iconMode = m; prefs.iconMode = m } }
-    fun updateWallDim(d: Int) { if (d in DIM_LEVELS) { wallDim = d; prefs.wallDim = d } }
-    fun updateWallGray(on: Boolean) { wallGray = on; prefs.wallGray = on }
+    fun updateWallDim(d: Int) { if (d in DIM_LEVELS) { wallDim = d; prefs.wallDim = d; syncPhoneWall() } }
+    fun updateWallGray(on: Boolean) { wallGray = on; prefs.wallGray = on; syncPhoneWall() }
     fun updateWallpaper(m: String) {
         if (m !in WALLPAPER_MODES) return
         if (m == "image" && !Wallpaper.hasImage(ctx)) return // pick a picture first
         wallpaper = m
         prefs.wallpaper = m
         loadWallImage()
+        syncPhoneWall()
     }
     private fun loadWallImage() {
         viewModelScope.launch {
@@ -544,37 +545,37 @@ class FruityViewModel(app: Application) : AndroidViewModel(app) {
                 wallpaper = "image"
                 prefs.wallpaper = "image"
                 loadWallImage()
+                syncPhoneWall()
             } else toast("couldn't use that picture")
         }
     }
 
-    // --- the phone's own wallpapers: lock screen, and home (which recents shows) ---
-    var lockWall by mutableStateOf(prefs.lockWall); private set
-    var homeWall by mutableStateOf(prefs.homeWall); private set
-    var lockPlace by mutableStateOf(prefs.lockPlace); private set
+    // --- the phone's own wallpapers: they follow the wallpaper setting (see PhoneWallpaper) ---
     private var paintJob: kotlinx.coroutines.Job? = null
 
-    fun updatePhoneWall(lock: Boolean = lockWall, home: Boolean = homeWall, place: String = lockPlace) {
-        if (place !in LOCK_PLACES) return
-        val was = lockWall to homeWall
-        lockWall = lock; homeWall = home; lockPlace = place
-        prefs.lockWall = lock; prefs.homeWall = home; prefs.lockPlace = place
-        paintPhoneWall(was.first, was.second, delayMs = 300)
-    }
-    /** Paints the phone's wallpapers as set now; [wasLock] / [wasHome] were KN's before. */
-    private fun paintPhoneWall(wasLock: Boolean, wasHome: Boolean, delayMs: Long) {
+    /**
+     * Paints the phone's home and lock screen wallpapers to match KN, if they don't already.
+     * [loud]: say so when the phone refuses (not at start, where that would repeat every time).
+     */
+    private fun syncPhoneWall(delayMs: Long = 400, loud: Boolean = true) {
         paintJob?.cancel()
         paintJob = viewModelScope.launch {
             kotlinx.coroutines.delay(delayMs) // quick changes in a row: only the last one is painted
+            val picture = wallpaper == "image" && Wallpaper.hasImage(ctx)
+            val key = phoneWallKey(if (wallpaper == "image" && !picture) "fruit" else wallpaper, fruit, wallDim, wallGray,
+                if (picture) Wallpaper.stamp(ctx) else 0L) ?: return@launch
+            if (key == prefs.phoneWallKey) return@launch
+            val bitmap = if (picture) Wallpaper.load(ctx) else null
             val ok = withContext(Dispatchers.Default) {
-                PhoneWallpaper.apply(ctx, fruitOf(fruit), lockWall, homeWall, lockPlace, wasLock, wasHome)
+                PhoneWallpaper.apply(ctx, fruitOf(fruit), bitmap, wallDim, wallGray).also { bitmap?.recycle() }
             }
-            if (!ok) toast("this phone didn't let KN set the wallpaper")
+            if (ok) prefs.phoneWallKey = key else if (loud) toast("this phone didn't let KN set the wallpaper")
         }
     }
 
     init {
         loadWallImage()
+        syncPhoneWall(delayMs = 2_000, loud = false) // e.g. after an update, once home is up
         if (!BuildConfig.SPOTIFY_ACCESS) SpotifyBroadcast.start(ctx)
     }
 
@@ -663,7 +664,7 @@ class FruityViewModel(app: Application) : AndroidViewModel(app) {
         fruit = f
         prefs.fruit = f
         KNWidget.updateAll(ctx)
-        if (lockWall || homeWall) paintPhoneWall(lockWall, homeWall, delayMs = 700) // after the fruit picker settles
+        syncPhoneWall(delayMs = 700) // after the fruit picker settles
     }
     fun updateFont(f: String) { if (f in FONTS) { font = f; prefs.font = f } }
     fun updateTextSize(s: String) { if (s in TEXT_SIZES) { textSize = s; prefs.textSize = s } }
@@ -709,9 +710,7 @@ class FruityViewModel(app: Application) : AndroidViewModel(app) {
             wallpaper = prefs.wallpaper
             wallDim = prefs.wallDim
             wallGray = prefs.wallGray
-            val wasLock = lockWall; val wasHome = homeWall
-            lockWall = prefs.lockWall; homeWall = prefs.homeWall; lockPlace = prefs.lockPlace
-            if (lockWall || homeWall || wasLock || wasHome) paintPhoneWall(wasLock, wasHome, delayMs = 0)
+            syncPhoneWall(delayMs = 0)
             countdownTitle = prefs.countdownTitle
             countdownDay = prefs.countdownDay
             worldZone = prefs.worldZone
